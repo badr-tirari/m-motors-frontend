@@ -1,30 +1,27 @@
-import { useState } from "react";
-import RegisterPage from "./pages/RegisterPage";
-import LoginPage from "./pages/LoginPage";
-import "./App.css";
+import { Route, Routes } from "react-router-dom";
+import NavBar from "./components/NavBar";
+import CataloguePage from "./pages/CataloguePage";
+import VehicleDetailPage from "./pages/VehicleDetailPage";
+import AccountPage from "./pages/AccountPage";
 
 export default function App() {
-  const [tab, setTab] = useState("login"); // "login" | "register"
-
   return (
-    <div className="auth-shell">
-      <nav className="auth-tabs" aria-label="Navigation compte">
-        <button
-          type="button"
-          className={tab === "login" ? "auth-tabs__btn auth-tabs__btn--active" : "auth-tabs__btn"}
-          onClick={() => setTab("login")}
-        >
-          Se connecter
-        </button>
-        <button
-          type="button"
-          className={tab === "register" ? "auth-tabs__btn auth-tabs__btn--active" : "auth-tabs__btn"}
-          onClick={() => setTab("register")}
-        >
-          Créer un compte
-        </button>
-      </nav>
-      {tab === "login" ? <LoginPage /> : <RegisterPage />}
-    </div>
+    <>
+      <NavBar />
+      <main className="page-container">
+        <Routes>
+          <Route path="/" element={<CataloguePage />} />
+          <Route path="/vehicules/:id" element={<VehicleDetailPage />} />
+          <Route
+            path="/compte"
+            element={
+              <div className="center-page">
+                <AccountPage />
+              </div>
+            }
+          />
+        </Routes>
+      </main>
+    </>
   );
 }

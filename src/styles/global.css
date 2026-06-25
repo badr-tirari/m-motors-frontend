@@ -1,0 +1,56 @@
+:root {
+  /* Palette — univers "dossier véhicule" : sobre, fiable, chaleur d'un tableau de bord */
+  --ink: #15212e; /* texte principal, quasi-noir bleuté */
+  --ink-soft: #4a5a68; /* texte secondaire */
+  --paper: #f6f4f0; /* fond, blanc cassé chaud */
+  --surface: #ffffff; /* cartes */
+  --line: #dcd6cc; /* bordures, séparateurs */
+  --accent: #c2702f; /* ambre/cuivre — accent unique, façon voyant de tableau de bord */
+  --accent-ink: #ffffff;
+  --steel: #3e5c76; /* bleu acier — actions secondaires */
+  --success: #3f7a56;
+  --error: #b3432b;
+
+  --font-display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+a {
+  color: var(--steel);
+}
+
+/* Respecte les préférences de réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
